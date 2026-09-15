@@ -110,6 +110,19 @@ export const MY_STACK = {
 
 export const PROJECTS: IProject[] = [
     {
+        title: 'Nisar Mission',
+        slug: 'Nisar-Mission',
+        sourceCode: 'https://github.com/Samimali007/Nisar-Mission',
+        liveUrl: 'https://nisar-mission.vercel.app/',
+        year: 2025,
+        description: 'Geospatial visualization and terrain intelligence platform.',
+        role: 'Full Stack & Geospatial Dev',
+        techStack: ['Three.js', 'React', 'Geospatial AI', 'TypeScript'],
+        thumbnail: '/projects/thumbnail/mti-electronics.webp',
+        longThumbnail: '/projects/long/mti-electronics.webp',
+        images: ['/projects/images/mti-electronics-1.webp'],
+    },
+    {
         title: 'SIH 2025',
         slug: 'SIH-2025',
         sourceCode: 'https://github.com/Samimali007/SIH-2025',
@@ -122,19 +135,7 @@ export const PROJECTS: IProject[] = [
         longThumbnail: '/projects/long/mti-electronics.webp',
         images: ['/projects/images/mti-electronics-1.webp'],
     },
-    {
-        title: 'Nisar Mission',
-        slug: 'Nisar-Mission',
-        sourceCode: 'https://github.com/Samimali007/Nisar-Mission',
-        liveUrl: 'https://github.com/Samimali007/Nisar-Mission',
-        year: 2025,
-        description: 'Geospatial visualization and terrain intelligence platform.',
-        role: 'Full Stack & Geospatial Dev',
-        techStack: ['Three.js', 'React', 'Geospatial AI', 'TypeScript'],
-        thumbnail: '/projects/thumbnail/mti-electronics.webp',
-        longThumbnail: '/projects/long/mti-electronics.webp',
-        images: ['/projects/images/mti-electronics-1.webp'],
-    },
+    
     {
         title: 'University Registration System',
         slug: 'University_Registration_System',
