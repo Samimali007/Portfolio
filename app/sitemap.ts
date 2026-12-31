@@ -1,12 +1,12 @@
+import { CASE_STUDIES, SITE_URL } from '@/lib/data';
 import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
-        {
-            url: 'https://me.toinfinite.dev',
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 1,
-        },
+        { url: SITE_URL, priority: 1 },
+        ...CASE_STUDIES.map(({ slug }) => ({
+            url: `${SITE_URL}/projects/${slug}`,
+            priority: 0.8,
+        })),
     ];
 }

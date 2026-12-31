@@ -1,30 +1,26 @@
-export type Next_Page_Url = string;
-// UrlObject;
-// | __next_route_internal_types__.StaticRoutes
-// | __next_route_internal_types__.DynamicRoutes;
+export type Variant = 'primary' | 'secondary' | 'link';
 
-export type Variant =
-    | 'primary'
-    | 'secondary'
-    | 'success'
-    | 'warning'
-    | 'danger'
-    | 'info'
-    | 'light'
-    | 'dark'
-    | 'link'
-    | 'no-color';
-
-export interface IProject {
+export interface IBoard {
+    src: string;
+    width: number;
+    height: number;
     title: string;
-    year: number;
-    description: string;
-    role: string;
-    techStack: string[];
-    thumbnail: string;
-    longThumbnail: string;
-    images: string[];
+    text: string;
+}
+
+export interface ICaseStudy {
     slug: string;
-    liveUrl?: string;
-    sourceCode?: string;
+    title: string;
+    tagline: string;
+    summary: string;
+    accent: string;
+    badge?: string;
+    facts: { label: string; value: string }[];
+    problem: string;
+    questions: string[];
+    decisions: { title: string; text: string }[];
+    cover: IBoard;
+    boards: IBoard[];
+    figma?: string;
+    behance?: string;
 }

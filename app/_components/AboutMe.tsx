@@ -1,89 +1,82 @@
-'use client';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/all';
-import React from 'react';
+import Reveal from '@/components/Reveal';
+import SectionTitle from '@/components/SectionTitle';
+import { BACKGROUND, SKILLS } from '@/lib/data';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+const AboutMe = () => (
+    <section id="about" className="relative scroll-mt-16 py-20 md:py-28">
+        <div className="container">
+            <SectionTitle title="About me" />
 
-const AboutMe = () => {
-    const container = React.useRef<HTMLDivElement>(null);
-
-    useGSAP(
-        () => {
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    id: 'about-me-in',
-                    trigger: container.current,
-                    start: 'top 70%',
-                    end: 'bottom bottom',
-                    scrub: 0.5,
-                },
-            });
-
-            tl.from('.slide-up-and-fade', {
-                y: 150,
-                opacity: 0,
-                stagger: 0.05,
-            });
-        },
-        { scope: container },
-    );
-
-    useGSAP(
-        () => {
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    id: 'about-me-out',
-                    trigger: container.current,
-                    start: 'bottom 50%',
-                    end: 'bottom 10%',
-                    scrub: 0.5,
-                },
-            });
-
-            tl.to('.slide-up-and-fade', {
-                y: -150,
-                opacity: 0,
-                stagger: 0.02,
-            });
-        },
-        { scope: container },
-    );
-
-    return (
-        <section className="pb-section" id="about-me">
-            <div className="container" ref={container}>
-                <h2 className="text-4xl md:text-6xl font-thin mb-20 slide-up-and-fade">
-                    I believe in a user centered design approach, ensuring that
-                    every project I work on is tailored to meet the specific
-                    needs of its users.
-                </h2>
-
-                <p className="pb-3 border-b text-muted-foreground slide-up-and-fade">
-                    This is me.
-                </p>
-
-                <div className="grid md:grid-cols-12 mt-9">
-                    <div className="md:col-span-5">
-                        <p className="text-5xl slide-up-and-fade">
-                            Hi, I&apos;m Sami Mali.
-                        </p>
-                    </div>
-                    <div className="md:col-span-7">
-                        <div className="text-lg text-muted-foreground max-w-[450px]">
-                            <p className="slide-up-and-fade">
-                                Hi! I&apos;m Sami Mali, a creative MERN stack
-                                developer with AI expertise, specializing in
-                                building high-performance, scalable, and
-                                responsive web applications.
-                            </p>
-                        </div>
-                    </div>
+            <Reveal className="grid lg:grid-cols-2 gap-x-16 gap-y-12">
+                <div className="space-y-5 text-lg leading-relaxed text-muted-foreground max-w-[58ch]">
+                    <p className="text-2xl leading-snug text-foreground">
+                        I&apos;m a UI/UX designer in Bengaluru, studying
+                        Information Science at Atria Institute of Technology.
+                    </p>
+                    <p>
+                        I design mobile and web products in Figma, from the
+                        first user flow to finished screens, including the
+                        empty, error and status states people meet along the
+                        way.
+                    </p>
+                    <p>
+                        I have also worked as a software engineer intern and I
+                        build in React. That helps me plan for real technical
+                        limits and hand over designs developers can use.
+                    </p>
                 </div>
-            </div>
-        </section>
-    );
-};
+
+                <dl className="space-y-8">
+                    {Object.entries(SKILLS).map(([group, items]) => (
+                        <div key={group}>
+                            <dt className="font-semibold">{group}</dt>
+                            <dd className="mt-3">
+                                <ul className="flex flex-wrap gap-2">
+                                    {items.map((item) => (
+                                        <li
+                                            key={item}
+                                            className="border px-3 py-1.5 text-muted-foreground"
+                                        >
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </Reveal>
+
+            <Reveal className="mt-20">
+                <ul className="border-t">
+                    {BACKGROUND.map((item) => (
+                        <li
+                            key={item.title}
+                            className="grid md:grid-cols-[180px_1fr_1fr] gap-x-10 gap-y-3 border-b py-8"
+                        >
+                            <p className="text-primary">{item.type}</p>
+                            <div>
+                                <h3 className="text-xl font-semibold">
+                                    {item.title}
+                                </h3>
+                                <p className="mt-1 text-muted-foreground">
+                                    {item.place}
+                                </p>
+                                {item.date && (
+                                    <p className="text-muted-foreground">
+                                        {item.date}
+                                    </p>
+                                )}
+                            </div>
+                            <p className="leading-relaxed text-muted-foreground max-w-[52ch]">
+                                {item.text}
+                            </p>
+                        </li>
+                    ))}
+                </ul>
+            </Reveal>
+        </div>
+    </section>
+);
 
 export default AboutMe;

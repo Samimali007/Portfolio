@@ -1,70 +1,50 @@
-import { GENERAL_INFO } from '@/lib/data';
-import { GitFork, Star } from 'lucide-react';
+import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
+import Button from './Button';
 
-interface RepoStats {
-    stargazers_count: number;
-    forks_count: number;
-}
-
-const Footer = async () => {
-    const repoStats = await fetch(
-        'https://api.github.com/repos/samimali/portfolio-2.0',
-        {
-            next: {
-                revalidate: 60 * 60, // 1 hour
-            },
-        },
-    );
-
-    const { stargazers_count, forks_count } =
-        (await repoStats.json()) as RepoStats;
-
-    return (
-        <footer className="text-center pb-5" id="contact">
-            <div className="container">
-                <p className="text-lg">Have a project in mind?</p>
-                <a
-                    href={`mailto:${GENERAL_INFO.email}`}
-                    className="text-3xl sm:text-4xl font-anton inline-block mt-5 mb-10 hover:underline"
-                >
+const Footer = () => (
+    <footer id="contact" className="relative scroll-mt-16 border-t">
+        <div className="container py-20 md:py-28">
+            <h2 className="font-anton text-4xl md:text-6xl max-w-[16ch] leading-tight">
+                Have an app that should feel easier to use?
+            </h2>
+            <p className="mt-5 text-lg text-muted-foreground max-w-[52ch]">
+                I&apos;m looking for a UI/UX design internship, on-site or remote.
+                I&apos;m based in Bengaluru and can start immediately.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+                <Button href={`mailto:${GENERAL_INFO.email}`}>
                     {GENERAL_INFO.email}
-                </a>
-
-                <div className="">
-                    <a
-                        href="https://github.com/samimali/portfolio-2.0"
-                        target="_blank"
-                        className="leading-none text-muted-foreground hover:underline hover:text-white"
-                    >
-                        Design & built by Sami Mali
-                        <div className="flex items-center justify-center gap-5 pt-1">
-                            <span className="flex items-center gap-2">
-                                <Star size={18} /> {stargazers_count}
-                            </span>
-                            <span className="flex items-center gap-2">
-                                <GitFork size={18} /> {forks_count}
-                            </span>
-                        </div>
-                    </a>
-
-                    {/* Note: If you are not Sami Mali, use this copyright message instead */}
-                    {/* <a href='https://www.me.toinfinite.dev/' className="leading-none text-muted-foreground hover:underline hover:text-white">
-                        Design & built by Sami Mali <br />
-                        Revised by YOUR NAME
-
-                        <div className="flex items-center justify-center gap-5 pt-1">
-                            <span className='flex items-center gap-2'>
-                                <Star size={14} /> {stargazers_count}
-                            </span>
-                            <span className='flex items-center gap-2'>
-                                <GitFork size={14} /> {forks_count}
-                            </span>
-                        </div>
-                    </a> */}
-                </div>
+                </Button>
+                <Button href={GENERAL_INFO.resume} variant="secondary">
+                    View resume
+                </Button>
             </div>
-        </footer>
-    );
-};
+
+            <div className="mt-20 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 text-muted-foreground">
+                <ul className="flex flex-wrap gap-x-7">
+                    {SOCIAL_LINKS.map((link) => (
+                        <li key={link.name}>
+                            <Button href={link.url} variant="link">
+                                {link.name}
+                            </Button>
+                        </li>
+                    ))}
+                </ul>
+                <p className="text-sm">
+                    © {new Date().getFullYear()} Sami Mali. Based on a{' '}
+                    <a
+                        href="https://github.com/Tajmirul/portfolio-2.0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-4 hover:text-primary"
+                    >
+                        template by Tajmirul Islam
+                    </a>
+                    .
+                </p>
+            </div>
+        </div>
+    </footer>
+);
 
 export default Footer;
